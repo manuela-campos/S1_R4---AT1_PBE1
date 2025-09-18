@@ -35,3 +35,11 @@ app.get("/operacao/:tipo", (req, res) => {
 
   res.send(`Resultado da ${tipo}: ${resultado}`);
 });
+
+app.use((req, res) => {
+  res.status(404).send("Página não encontrada!");
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor executando em localhost na porta:${PORT}`);
+});
